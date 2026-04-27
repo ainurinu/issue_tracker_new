@@ -2,10 +2,9 @@ package client.gui.dialogs;
 
 import client.network.ServerAPI;
 import common.enums.Priority;
-
+import java.awt.*;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
-import java.awt.*;
 
 public class CreateIssueDialog extends JDialog {
 

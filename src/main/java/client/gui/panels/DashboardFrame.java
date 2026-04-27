@@ -3,22 +3,22 @@ package client.gui.panels;
 import client.gui.LoginFrame;
 import client.gui.dialogs.CreateIssueDialog;
 import client.gui.dialogs.IssueDetailDialog;
+import client.gui.dialogs.ManageUsersDialog;
 import client.network.ServerAPI;
 import common.dto.IssueDTO;
 import common.dto.UserDTO;
 import common.enums.IssueStatus;
 import common.enums.Priority;
 import common.enums.Role;
-
-import javax.swing.*;
-import javax.swing.border.*;
-import javax.swing.table.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.awt.geom.RoundRectangle2D;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.*;
+import javax.swing.border.*;
+import javax.swing.table.*;
 
 public class DashboardFrame extends JFrame {
 
@@ -98,11 +98,15 @@ public class DashboardFrame extends JFrame {
         JPanel right = new JPanel(new FlowLayout(FlowLayout.RIGHT, 6, 0));
         right.setOpaque(false);
         createBtn  = navBtn("+ Create",  BTN_GREEN);
-        editBtn    = navBtn("Edit",    BTN_YELLOW);
-        deleteBtn  = navBtn("Delete",  BTN_RED);
-        refreshBtn = navBtn("Refresh", BTN_GRAY);
+        editBtn    = navBtn("✏ Edit",    BTN_YELLOW);
+        deleteBtn  = navBtn("🗑 Delete",  BTN_RED);
+        refreshBtn = navBtn("⟳ Refresh", BTN_GRAY);
+        JButton usersBtn  = navBtn("👥 Users", new Color(101, 78, 163));
         JButton logoutBtn = navBtn("Logout", BTN_GRAY);
         deleteBtn.setVisible(currentUser.getRole() == Role.ADMIN);
+        editBtn.setVisible(currentUser.getRole() != Role.USER);
+        usersBtn.setVisible(currentUser.getRole() == Role.ADMIN);
+        usersBtn.addActionListener(e -> openManageUsers());
         createBtn.addActionListener(e  -> openCreateDialog());
         editBtn.addActionListener(e    -> openEditDialog());
         deleteBtn.addActionListener(e  -> deleteSelectedIssue());
@@ -110,6 +114,7 @@ public class DashboardFrame extends JFrame {
         logoutBtn.addActionListener(e  -> onLogout());
         right.add(createBtn); right.add(editBtn);
         if (currentUser.getRole() == Role.ADMIN) right.add(deleteBtn);
+        if (currentUser.getRole() == Role.ADMIN) right.add(usersBtn);
         right.add(refreshBtn); right.add(logoutBtn);
 
         bar.add(left,  BorderLayout.WEST);
@@ -270,6 +275,11 @@ public class DashboardFrame extends JFrame {
             @Override protected Void doInBackground() throws Exception { api.deleteIssue(s.getId()); return null; }
             @Override protected void done() { try { get(); loadIssues(); } catch (Exception e) { showError("Delete failed: " + e.getMessage()); } }
         }.execute();
+    }
+
+    private void openManageUsers() {
+        ManageUsersDialog d = new ManageUsersDialog(this, api);
+        d.setVisible(true);
     }
 
     private void onLogout() { try { api.logout(); } catch (Exception ignored) {} new LoginFrame(api).setVisible(true); dispose(); }

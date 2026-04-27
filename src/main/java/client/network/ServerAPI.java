@@ -183,4 +183,18 @@ public class ServerAPI {
 
     public UserDTO getCurrentUser() { return currentUser; }
     public boolean isConnected() { return connection.isConnected(); }
+
+    public void changeUserRole(String username, Role role) throws Exception {
+        NetworkCommand cmd = auth(new NetworkCommand(CommandType.CHANGE_USER_ROLE))
+                .param("username", username)
+                .param("role", role.name());
+        checkResponse(connection.send(cmd));
+    }
+
+    public void deleteUser(String username) throws Exception {
+        NetworkCommand cmd = auth(new NetworkCommand(CommandType.DELETE_USER))
+                .param("username", username);
+        checkResponse(connection.send(cmd));
+    }
+
 }

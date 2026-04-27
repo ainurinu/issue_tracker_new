@@ -1,15 +1,14 @@
 package server.service.impl;
 
+import common.enums.IssueStatus;
+import common.enums.Priority;
+import java.util.*;
+import java.util.stream.Collectors;
 import server.model.*;
 import server.repository.*;
 import server.service.IssueService;
 import server.service.ServiceException;
 import server.util.AppLogger;
-import common.enums.IssueStatus;
-import common.enums.Priority;
-
-import java.util.*;
-import java.util.stream.Collectors;
 
 /**
  * Business logic for issue management.
@@ -51,9 +50,10 @@ public class IssueServiceImpl implements IssueService {
         Issue issue = getIssue(issueId);
         boolean isOwner = issue.getReporter() != null &&
                 issue.getReporter().getUsername().equals(actor.getUsername());
-
-        if (!actor.canManageUsers() && !isOwner) {
-            throw new ServiceException("Only the reporter or admin can edit this issue");
+        // Admin and Manager can edit any issue, User can only edit their own
+        boolean canEdit = actor.canManageUsers() || actor.canAssignIssue() || isOwner;
+        if (!canEdit) {
+            throw new ServiceException("Only the reporter, manager or admin can edit this issue");
         }
 
         if (title != null && !title.isBlank()) {
@@ -131,8 +131,8 @@ public class IssueServiceImpl implements IssueService {
         Issue issue = getIssue(issueId);
         IssueStatus oldStatus = issue.getStatus();
 
-        // Admin can bypass state machine
-        boolean canTransition = actor.canManageUsers() || issue.canTransitionTo(newStatus);
+        // Admin and Manager can bypass state machine
+        boolean canTransition = actor.canManageUsers() || actor.canAssignIssue() || issue.canTransitionTo(newStatus);
 
         if (!canTransition) {
             throw new ServiceException("Cannot transition from " + oldStatus.getDisplayName() +

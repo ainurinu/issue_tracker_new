@@ -2,13 +2,17 @@ package server.network;
 
 import common.dto.*;
 import common.enums.*;
+import server.model.*;
+import server.service.AuthService;
+import server.service.CommentService;
+import server.service.IssueService;
+import server.service.ServiceException;
+import server.util.AppLogger;
+
 import java.io.*;
 import java.net.Socket;
 import java.util.List;
 import java.util.stream.Collectors;
-import server.model.*;
-import server.service.ServiceException;
-import server.util.AppLogger;
 
 /**
  * Handles all communication with a single connected client.
@@ -75,6 +79,8 @@ public class ClientHandler implements Runnable {
                 case GET_COMMENTS:  return handleGetComments(cmd);
                 case GET_HISTORY:   return handleGetHistory(cmd);
                 case GET_USERS:     return handleGetUsers(cmd);
+                case CHANGE_USER_ROLE: return handleChangeUserRole(cmd);
+                case DELETE_USER:      return handleDeleteUser(cmd);
                 case PING:          return NetworkCommand.success("pong");
                 default:            return NetworkCommand.error("Unknown command: " + cmd.getType());
             }
@@ -264,4 +270,22 @@ public class ClientHandler implements Runnable {
     private void closeQuietly() {
         try { if (!socket.isClosed()) socket.close(); } catch (IOException ignored) {}
     }
+
+    private NetworkCommand handleChangeUserRole(NetworkCommand cmd) throws ServiceException {
+        User actor = auth(cmd);
+        String targetUsername = cmd.getStringParam("username");
+        Role newRole = Role.valueOf(cmd.getStringParam("role"));
+        ((server.service.impl.AuthServiceImpl) services.getAuthService())
+                .changeUserRole(targetUsername, newRole, actor);
+        return NetworkCommand.success("Role updated to " + newRole);
+    }
+
+    private NetworkCommand handleDeleteUser(NetworkCommand cmd) throws ServiceException {
+        User actor = auth(cmd);
+        String targetUsername = cmd.getStringParam("username");
+        ((server.service.impl.AuthServiceImpl) services.getAuthService())
+                .deleteUser(targetUsername, actor);
+        return NetworkCommand.success("User deleted");
+    }
+
 }

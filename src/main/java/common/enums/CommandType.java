@@ -11,7 +11,7 @@ public enum CommandType {
     // History
     GET_HISTORY,
     // Users
-    GET_USERS, GET_USER,
+    GET_USERS, GET_USER, CHANGE_USER_ROLE, DELETE_USER,
     // System
     SUCCESS, ERROR, PING
 }

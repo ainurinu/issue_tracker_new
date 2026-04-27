@@ -1,9 +1,9 @@
 package server.service;
 
-import server.model.Session;
-import server.model.User;
 import common.enums.Role;
 import java.util.Optional;
+import server.model.Session;
+import server.model.User;
 
 /**
  * Authentication and session management contract.
@@ -15,4 +15,6 @@ public interface AuthService {
     void logout(String sessionToken);
     Optional<Session> getSession(String token);
     User validateSession(String token) throws ServiceException;
+    void changeUserRole(String targetUsername, Role newRole, User actor) throws ServiceException;
+    void deleteUser(String targetUsername, User actor) throws ServiceException;
 }

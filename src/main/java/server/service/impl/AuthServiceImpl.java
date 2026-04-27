@@ -1,22 +1,16 @@
 package server.service.impl;
 
+import common.enums.Role;
+import java.util.Map;
+import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
 import server.model.*;
 import server.repository.UserRepository;
 import server.service.AuthService;
 import server.service.ServiceException;
 import server.util.AppLogger;
 import server.util.PasswordUtil;
-import common.enums.Role;
 
-import java.util.Map;
-import java.util.Optional;
-import java.util.concurrent.ConcurrentHashMap;
-
-/**
- * Auth service with role protection:
- * - Public registration always creates USER role
- * - MANAGER and ADMIN can only be created by an existing ADMIN
- */
 public class AuthServiceImpl implements AuthService {
 
     private final UserRepository userRepository;
@@ -57,21 +51,12 @@ public class AuthServiceImpl implements AuthService {
         return session;
     }
 
-    /**
-     * Public registration — always creates USER role.
-     * Nobody can self-register as ADMIN or MANAGER.
-     */
     @Override
     public User register(String username, String password, String email,
                          String fullName, Role role) throws ServiceException {
-        // Force USER role for public registration
         return registerInternal(username, password, email, fullName, Role.USER);
     }
 
-    /**
-     * Admin-only: create any role.
-     * Called from AdminService or internal setup.
-     */
     public User registerWithRole(String username, String password, String email,
                                   String fullName, Role role, User actor) throws ServiceException {
         if (!actor.canManageUsers()) {
@@ -82,7 +67,6 @@ public class AuthServiceImpl implements AuthService {
 
     private User registerInternal(String username, String password, String email,
                                    String fullName, Role role) throws ServiceException {
-        // Validation
         if (username == null || username.isBlank())    throw new ServiceException("Username required");
         if (username.length() < 3)                     throw new ServiceException("Username must be at least 3 characters");
         if (password == null || password.length() < 6) throw new ServiceException("Password must be at least 6 characters");
@@ -101,7 +85,6 @@ public class AuthServiceImpl implements AuthService {
         return user;
     }
 
-    /** Factory method — creates correct subclass based on role */
     private User createUserByRole(int id, String username, String hash,
                                    String email, String fullName, Role role) {
         switch (role) {
@@ -135,5 +118,33 @@ public class AuthServiceImpl implements AuthService {
         return getSession(token)
                 .map(Session::getUser)
                 .orElseThrow(() -> new ServiceException("Session expired. Please log in again."));
+    }
+
+    @Override
+    public void changeUserRole(String targetUsername, Role newRole, User actor) throws ServiceException {
+        if (!actor.canManageUsers()) throw new ServiceException("Only Admins can change user roles");
+        if (actor.getUsername().equals(targetUsername)) throw new ServiceException("Cannot change your own role");
+
+        User target = userRepository.findByUsername(targetUsername)
+                .orElseThrow(() -> new ServiceException("User not found: " + targetUsername));
+
+        User updated = createUserByRole(target.getId(), target.getUsername(),
+                target.getPasswordHash(), target.getEmail(), target.getFullName(), newRole);
+        updated.setCreatedAt(target.getCreatedAt());
+        userRepository.save(updated);
+        AppLogger.info("User " + targetUsername + " role changed to " + newRole + " by " + actor.getUsername());
+    }
+
+    @Override
+    public void deleteUser(String targetUsername, User actor) throws ServiceException {
+        if (!actor.canManageUsers()) throw new ServiceException("Only Admins can delete users");
+        if (actor.getUsername().equals(targetUsername)) throw new ServiceException("Cannot delete yourself");
+
+        User target = userRepository.findByUsername(targetUsername)
+                .orElseThrow(() -> new ServiceException("User not found: " + targetUsername));
+
+        userRepository.delete(target.getId());
+        sessions.entrySet().removeIf(e -> e.getValue().getUser().getUsername().equals(targetUsername));
+        AppLogger.info("User " + targetUsername + " deleted by " + actor.getUsername());
     }
 }
