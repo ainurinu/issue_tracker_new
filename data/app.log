@@ -257,3 +257,9 @@
 [2026-04-27 20:47:34] [DEBUG] [pool-1-thread-3] Client #3 sent: ASSIGN_ISSUE
 [2026-04-27 20:47:34] [INFO ] [pool-1-thread-3] Issue #4 assigned to ainur by karina
 [2026-04-27 20:47:39] [DEBUG] [pool-1-thread-3] Client #3 sent: GET_ALL_ISSUES
+[2026-04-27 21:03:00] [DEBUG] [pool-1-thread-3] Client #3 sent: LOGOUT
+[2026-04-27 21:03:00] [INFO ] [pool-1-thread-3] User logged out: karina
+[2026-04-27 21:03:00] [DEBUG] [pool-1-thread-3] Client #3 sent: LOGOUT
+[2026-04-27 21:03:00] [ERROR] [pool-1-thread-3] Dispatch error: Cannot invoke "Object.hashCode()" because "key" is null
+[2026-04-27 21:03:01] [INFO ] [pool-1-thread-3] Client #3 disconnected
+[2026-04-27 21:03:01] [INFO ] [pool-1-thread-1] Client #1 disconnected
