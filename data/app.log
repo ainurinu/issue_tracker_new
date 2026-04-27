@@ -1,0 +1,259 @@
+[2026-04-27 19:26:53] [INFO ] [main] Registered new user: admin [ADMIN]
+[2026-04-27 19:26:53] [INFO ] [main] Default admin created: admin/admin123
+[2026-04-27 19:26:53] [INFO ] [main] IssueTracker Server initialized on port 9090
+[2026-04-27 19:26:53] [INFO ] [main] Server started. Waiting for connections...
+[2026-04-27 19:27:48] [INFO ] [main] Client #1 connected from /127.0.0.1
+[2026-04-27 19:27:48] [INFO ] [pool-1-thread-1] Client #1 handler started
+[2026-04-27 19:28:07] [DEBUG] [pool-1-thread-1] Client #1 sent: LOGIN
+[2026-04-27 19:28:07] [INFO ] [pool-1-thread-1] User logged in: admin | token: 0284db06...
+[2026-04-27 19:28:08] [DEBUG] [pool-1-thread-1] Client #1 sent: GET_ALL_ISSUES
+[2026-04-27 19:29:06] [DEBUG] [pool-1-thread-1] Client #1 sent: CREATE_ISSUE
+[2026-04-27 19:29:06] [INFO ] [pool-1-thread-1] Issue created: Issue{id=1, title='Бракованный товар', status=To Do, priority=Critical} by admin
+[2026-04-27 19:29:06] [DEBUG] [pool-1-thread-1] Client #1 sent: GET_ALL_ISSUES
+[2026-04-27 19:48:50] [INFO ] [main] Loaded 1 records from data/users.ser
+[2026-04-27 19:48:50] [INFO ] [main] Loaded 1 records from data/issues.ser
+[2026-04-27 19:48:50] [INFO ] [main] Loaded 1 records from data/history.ser
+[2026-04-27 19:48:50] [INFO ] [main] IssueTracker Server initialized on port 9090
+[2026-04-27 19:48:50] [INFO ] [main] Server started. Waiting for connections...
+[2026-04-27 19:49:17] [INFO ] [main] Client #1 connected from /127.0.0.1
+[2026-04-27 19:49:17] [INFO ] [pool-1-thread-1] Client #1 handler started
+[2026-04-27 19:49:24] [DEBUG] [pool-1-thread-1] Client #1 sent: LOGIN
+[2026-04-27 19:49:25] [INFO ] [pool-1-thread-1] User logged in: admin | token: 1b6d4a8d...
+[2026-04-27 19:49:25] [DEBUG] [pool-1-thread-1] Client #1 sent: GET_ALL_ISSUES
+[2026-04-27 19:51:24] [DEBUG] [pool-1-thread-1] Client #1 sent: LOGOUT
+[2026-04-27 19:51:24] [INFO ] [pool-1-thread-1] User logged out: admin
+[2026-04-27 19:51:24] [INFO ] [main] Client #2 connected from /127.0.0.1
+[2026-04-27 19:51:24] [INFO ] [pool-1-thread-2] Client #2 handler started
+[2026-04-27 19:52:24] [DEBUG] [pool-1-thread-2] Client #2 sent: REGISTER
+[2026-04-27 19:52:24] [INFO ] [pool-1-thread-2] Registered new user: issainur [DEVELOPER]
+[2026-04-27 19:53:00] [INFO ] [pool-1-thread-1] Client #1 disconnected
+[2026-04-27 19:53:01] [DEBUG] [pool-1-thread-2] Client #2 sent: LOGIN
+[2026-04-27 19:53:07] [DEBUG] [pool-1-thread-2] Client #2 sent: LOGIN
+[2026-04-27 19:53:20] [DEBUG] [pool-1-thread-2] Client #2 sent: LOGIN
+[2026-04-27 19:53:45] [DEBUG] [pool-1-thread-2] Client #2 sent: REGISTER
+[2026-04-27 19:53:45] [INFO ] [pool-1-thread-2] Registered new user: ainur [DEVELOPER]
+[2026-04-27 19:54:03] [DEBUG] [pool-1-thread-2] Client #2 sent: LOGIN
+[2026-04-27 19:54:03] [INFO ] [pool-1-thread-2] User logged in: ainur | token: b128dc24...
+[2026-04-27 19:54:03] [DEBUG] [pool-1-thread-2] Client #2 sent: GET_ALL_ISSUES
+[2026-04-27 20:16:55] [DEBUG] [pool-1-thread-2] Client #2 sent: GET_USERS
+[2026-04-27 20:16:55] [DEBUG] [pool-1-thread-2] Client #2 sent: GET_COMMENTS
+[2026-04-27 20:16:55] [DEBUG] [pool-1-thread-2] Client #2 sent: GET_HISTORY
+[2026-04-27 20:17:15] [DEBUG] [pool-1-thread-2] Client #2 sent: GET_ALL_ISSUES
+[2026-04-27 20:17:16] [DEBUG] [pool-1-thread-2] Client #2 sent: LOGOUT
+[2026-04-27 20:17:16] [INFO ] [pool-1-thread-2] User logged out: ainur
+[2026-04-27 20:17:16] [INFO ] [main] Client #3 connected from /127.0.0.1
+[2026-04-27 20:17:16] [INFO ] [pool-1-thread-3] Client #3 handler started
+[2026-04-27 20:17:38] [DEBUG] [pool-1-thread-3] Client #3 sent: REGISTER
+[2026-04-27 20:17:38] [INFO ] [pool-1-thread-3] Registered new user: arman [TESTER]
+[2026-04-27 20:17:45] [DEBUG] [pool-1-thread-3] Client #3 sent: LOGIN
+[2026-04-27 20:17:45] [INFO ] [pool-1-thread-3] User logged in: arman | token: de139d4b...
+[2026-04-27 20:17:45] [DEBUG] [pool-1-thread-3] Client #3 sent: GET_ALL_ISSUES
+[2026-04-27 20:18:00] [DEBUG] [pool-1-thread-3] Client #3 sent: GET_USERS
+[2026-04-27 20:18:00] [DEBUG] [pool-1-thread-3] Client #3 sent: GET_COMMENTS
+[2026-04-27 20:18:00] [DEBUG] [pool-1-thread-3] Client #3 sent: GET_HISTORY
+[2026-04-27 20:18:39] [DEBUG] [pool-1-thread-3] Client #3 sent: ADD_COMMENT
+[2026-04-27 20:18:39] [INFO ] [pool-1-thread-3] Comment added to issue #1 by arman
+[2026-04-27 20:18:39] [DEBUG] [pool-1-thread-3] Client #3 sent: GET_HISTORY
+[2026-04-27 20:18:39] [DEBUG] [pool-1-thread-3] Client #3 sent: GET_COMMENTS
+[2026-04-27 20:18:55] [DEBUG] [pool-1-thread-3] Client #3 sent: UPDATE_ISSUE
+[2026-04-27 20:18:58] [DEBUG] [pool-1-thread-3] Client #3 sent: GET_ALL_ISSUES
+[2026-04-27 20:19:02] [DEBUG] [pool-1-thread-3] Client #3 sent: LOGOUT
+[2026-04-27 20:19:02] [INFO ] [pool-1-thread-3] User logged out: arman
+[2026-04-27 20:19:03] [INFO ] [main] Client #4 connected from /127.0.0.1
+[2026-04-27 20:19:03] [INFO ] [pool-1-thread-4] Client #4 handler started
+[2026-04-27 20:19:08] [DEBUG] [pool-1-thread-4] Client #4 sent: LOGIN
+[2026-04-27 20:19:08] [INFO ] [pool-1-thread-4] User logged in: admin | token: 0f556550...
+[2026-04-27 20:19:08] [DEBUG] [pool-1-thread-4] Client #4 sent: GET_ALL_ISSUES
+[2026-04-27 20:19:10] [DEBUG] [pool-1-thread-4] Client #4 sent: GET_USERS
+[2026-04-27 20:19:10] [DEBUG] [pool-1-thread-4] Client #4 sent: GET_COMMENTS
+[2026-04-27 20:19:10] [DEBUG] [pool-1-thread-4] Client #4 sent: GET_HISTORY
+[2026-04-27 20:19:21] [DEBUG] [pool-1-thread-4] Client #4 sent: UPDATE_ISSUE
+[2026-04-27 20:19:21] [INFO ] [pool-1-thread-4] Issue updated: #1 by admin
+[2026-04-27 20:19:21] [DEBUG] [pool-1-thread-4] Client #4 sent: CHANGE_STATUS
+[2026-04-27 20:19:21] [INFO ] [pool-1-thread-4] Issue #1 status: To Do -> In Progress by admin
+[2026-04-27 20:19:21] [DEBUG] [pool-1-thread-4] Client #4 sent: ASSIGN_ISSUE
+[2026-04-27 20:19:21] [INFO ] [pool-1-thread-4] Issue #1 assigned to arman by admin
+[2026-04-27 20:19:22] [DEBUG] [pool-1-thread-4] Client #4 sent: GET_ALL_ISSUES
+[2026-04-27 20:19:24] [DEBUG] [pool-1-thread-4] Client #4 sent: GET_USERS
+[2026-04-27 20:19:24] [DEBUG] [pool-1-thread-4] Client #4 sent: GET_COMMENTS
+[2026-04-27 20:19:24] [DEBUG] [pool-1-thread-4] Client #4 sent: GET_HISTORY
+[2026-04-27 20:19:36] [DEBUG] [pool-1-thread-4] Client #4 sent: GET_ALL_ISSUES
+[2026-04-27 20:19:41] [DEBUG] [pool-1-thread-4] Client #4 sent: SEARCH_ISSUES
+[2026-04-27 20:21:12] [DEBUG] [pool-1-thread-4] Client #4 sent: LOGOUT
+[2026-04-27 20:21:12] [INFO ] [pool-1-thread-4] User logged out: admin
+[2026-04-27 20:21:12] [DEBUG] [pool-1-thread-4] Client #4 sent: LOGOUT
+[2026-04-27 20:21:12] [ERROR] [pool-1-thread-4] Dispatch error: Cannot invoke "Object.hashCode()" because "key" is null
+[2026-04-27 20:21:12] [INFO ] [pool-1-thread-4] Client #4 disconnected
+[2026-04-27 20:21:12] [INFO ] [pool-1-thread-2] Client #2 disconnected
+[2026-04-27 20:21:12] [INFO ] [pool-1-thread-3] Client #3 disconnected
+[2026-04-27 20:22:32] [INFO ] [ShutdownHook] Server stopped.
+[2026-04-27 20:22:52] [INFO ] [main] Loaded 4 records from data/users.ser
+[2026-04-27 20:22:52] [INFO ] [main] Loaded 1 records from data/issues.ser
+[2026-04-27 20:22:52] [INFO ] [main] Loaded 1 records from data/comments.ser
+[2026-04-27 20:22:52] [INFO ] [main] Loaded 3 records from data/history.ser
+[2026-04-27 20:22:52] [INFO ] [main] IssueTracker Server initialized on port 9090
+[2026-04-27 20:22:52] [INFO ] [main] Server started. Waiting for connections...
+[2026-04-27 20:22:59] [INFO ] [main] Client #1 connected from /127.0.0.1
+[2026-04-27 20:22:59] [INFO ] [pool-1-thread-1] Client #1 handler started
+[2026-04-27 20:23:08] [DEBUG] [pool-1-thread-1] Client #1 sent: LOGIN
+[2026-04-27 20:23:09] [INFO ] [pool-1-thread-1] User logged in: admin | token: ff24e452...
+[2026-04-27 20:23:09] [DEBUG] [pool-1-thread-1] Client #1 sent: GET_ALL_ISSUES
+[2026-04-27 20:24:42] [DEBUG] [pool-1-thread-1] Client #1 sent: LOGOUT
+[2026-04-27 20:24:42] [INFO ] [pool-1-thread-1] User logged out: admin
+[2026-04-27 20:24:42] [DEBUG] [pool-1-thread-1] Client #1 sent: LOGOUT
+[2026-04-27 20:24:42] [ERROR] [pool-1-thread-1] Dispatch error: Cannot invoke "Object.hashCode()" because "key" is null
+[2026-04-27 20:24:42] [INFO ] [pool-1-thread-1] Client #1 disconnected
+[2026-04-27 20:24:58] [INFO ] [ShutdownHook] Server stopped.
+[2026-04-27 20:25:09] [INFO ] [main] Loaded 4 records from data/users.ser
+[2026-04-27 20:25:09] [INFO ] [main] Loaded 1 records from data/issues.ser
+[2026-04-27 20:25:09] [INFO ] [main] Loaded 1 records from data/comments.ser
+[2026-04-27 20:25:09] [INFO ] [main] Loaded 3 records from data/history.ser
+[2026-04-27 20:25:09] [INFO ] [main] IssueTracker Server initialized on port 9090
+[2026-04-27 20:25:09] [INFO ] [main] Server started. Waiting for connections...
+[2026-04-27 20:25:48] [INFO ] [main] Client #1 connected from /127.0.0.1
+[2026-04-27 20:25:48] [INFO ] [pool-1-thread-1] Client #1 handler started
+[2026-04-27 20:25:54] [DEBUG] [pool-1-thread-1] Client #1 sent: LOGIN
+[2026-04-27 20:25:54] [INFO ] [pool-1-thread-1] User logged in: admin | token: 3c896dc3...
+[2026-04-27 20:25:54] [DEBUG] [pool-1-thread-1] Client #1 sent: GET_ALL_ISSUES
+[2026-04-27 20:26:21] [DEBUG] [pool-1-thread-1] Client #1 sent: LOGOUT
+[2026-04-27 20:26:21] [INFO ] [pool-1-thread-1] User logged out: admin
+[2026-04-27 20:26:21] [INFO ] [main] Client #2 connected from /127.0.0.1
+[2026-04-27 20:26:21] [INFO ] [pool-1-thread-2] Client #2 handler started
+[2026-04-27 20:26:31] [DEBUG] [pool-1-thread-2] Client #2 sent: LOGIN
+[2026-04-27 20:26:31] [INFO ] [pool-1-thread-2] User logged in: admin | token: 705f02ad...
+[2026-04-27 20:26:31] [DEBUG] [pool-1-thread-2] Client #2 sent: GET_ALL_ISSUES
+[2026-04-27 20:26:43] [DEBUG] [pool-1-thread-2] Client #2 sent: SEARCH_ISSUES
+[2026-04-27 20:26:54] [DEBUG] [pool-1-thread-2] Client #2 sent: SEARCH_ISSUES
+[2026-04-27 20:26:56] [DEBUG] [pool-1-thread-2] Client #2 sent: GET_USERS
+[2026-04-27 20:26:56] [INFO ] [pool-1-thread-1] Client #1 disconnected
+[2026-04-27 20:26:56] [DEBUG] [pool-1-thread-2] Client #2 sent: GET_COMMENTS
+[2026-04-27 20:26:56] [DEBUG] [pool-1-thread-2] Client #2 sent: GET_HISTORY
+[2026-04-27 20:27:20] [DEBUG] [pool-1-thread-2] Client #2 sent: UPDATE_ISSUE
+[2026-04-27 20:27:20] [INFO ] [pool-1-thread-2] Issue updated: #1 by admin
+[2026-04-27 20:27:20] [DEBUG] [pool-1-thread-2] Client #2 sent: CHANGE_STATUS
+[2026-04-27 20:27:20] [INFO ] [pool-1-thread-2] Issue #1 status: In Progress -> Done by admin
+[2026-04-27 20:27:20] [DEBUG] [pool-1-thread-2] Client #2 sent: ASSIGN_ISSUE
+[2026-04-27 20:27:20] [INFO ] [pool-1-thread-2] Issue #1 assigned to arman by admin
+[2026-04-27 20:27:22] [DEBUG] [pool-1-thread-2] Client #2 sent: GET_ALL_ISSUES
+[2026-04-27 20:27:23] [DEBUG] [pool-1-thread-2] Client #2 sent: GET_USERS
+[2026-04-27 20:27:23] [DEBUG] [pool-1-thread-2] Client #2 sent: GET_COMMENTS
+[2026-04-27 20:27:23] [DEBUG] [pool-1-thread-2] Client #2 sent: GET_HISTORY
+[2026-04-27 20:29:53] [DEBUG] [pool-1-thread-2] Client #2 sent: GET_ALL_ISSUES
+[2026-04-27 20:30:00] [DEBUG] [pool-1-thread-2] Client #2 sent: GET_ALL_ISSUES
+[2026-04-27 20:30:34] [DEBUG] [pool-1-thread-2] Client #2 sent: LOGOUT
+[2026-04-27 20:30:34] [INFO ] [pool-1-thread-2] User logged out: admin
+[2026-04-27 20:30:34] [INFO ] [main] Client #3 connected from /127.0.0.1
+[2026-04-27 20:30:34] [INFO ] [pool-1-thread-3] Client #3 handler started
+[2026-04-27 20:30:55] [DEBUG] [pool-1-thread-3] Client #3 sent: LOGIN
+[2026-04-27 20:30:55] [INFO ] [pool-1-thread-3] User logged in: admin | token: 8bfff074...
+[2026-04-27 20:30:55] [DEBUG] [pool-1-thread-3] Client #3 sent: GET_ALL_ISSUES
+[2026-04-27 20:31:04] [DEBUG] [pool-1-thread-3] Client #3 sent: GET_USERS
+[2026-04-27 20:31:04] [DEBUG] [pool-1-thread-3] Client #3 sent: GET_COMMENTS
+[2026-04-27 20:31:04] [DEBUG] [pool-1-thread-3] Client #3 sent: GET_HISTORY
+[2026-04-27 20:31:22] [DEBUG] [pool-1-thread-3] Client #3 sent: UPDATE_ISSUE
+[2026-04-27 20:31:23] [INFO ] [pool-1-thread-3] Issue updated: #1 by admin
+[2026-04-27 20:31:23] [DEBUG] [pool-1-thread-3] Client #3 sent: CHANGE_STATUS
+[2026-04-27 20:31:23] [INFO ] [pool-1-thread-3] Issue #1 status: Done -> In Progress by admin
+[2026-04-27 20:31:23] [DEBUG] [pool-1-thread-3] Client #3 sent: ASSIGN_ISSUE
+[2026-04-27 20:31:23] [INFO ] [pool-1-thread-3] Issue #1 assigned to arman by admin
+[2026-04-27 20:31:24] [DEBUG] [pool-1-thread-3] Client #3 sent: GET_ALL_ISSUES
+[2026-04-27 20:31:25] [DEBUG] [pool-1-thread-3] Client #3 sent: GET_USERS
+[2026-04-27 20:31:25] [DEBUG] [pool-1-thread-3] Client #3 sent: GET_COMMENTS
+[2026-04-27 20:31:25] [DEBUG] [pool-1-thread-3] Client #3 sent: GET_HISTORY
+[2026-04-27 20:31:43] [DEBUG] [pool-1-thread-3] Client #3 sent: GET_ALL_ISSUES
+[2026-04-27 20:31:45] [DEBUG] [pool-1-thread-3] Client #3 sent: LOGOUT
+[2026-04-27 20:31:45] [INFO ] [pool-1-thread-3] User logged out: admin
+[2026-04-27 20:31:45] [INFO ] [main] Client #4 connected from /127.0.0.1
+[2026-04-27 20:31:45] [INFO ] [pool-1-thread-4] Client #4 handler started
+[2026-04-27 20:31:57] [DEBUG] [pool-1-thread-4] Client #4 sent: LOGIN
+[2026-04-27 20:31:57] [INFO ] [pool-1-thread-4] User logged in: ainur | token: 763ca920...
+[2026-04-27 20:31:57] [DEBUG] [pool-1-thread-4] Client #4 sent: GET_ALL_ISSUES
+[2026-04-27 20:32:42] [DEBUG] [pool-1-thread-4] Client #4 sent: GET_USERS
+[2026-04-27 20:32:42] [DEBUG] [pool-1-thread-4] Client #4 sent: GET_COMMENTS
+[2026-04-27 20:32:42] [DEBUG] [pool-1-thread-4] Client #4 sent: GET_HISTORY
+[2026-04-27 20:32:45] [DEBUG] [pool-1-thread-4] Client #4 sent: UPDATE_ISSUE
+[2026-04-27 20:32:54] [DEBUG] [pool-1-thread-4] Client #4 sent: ADD_COMMENT
+[2026-04-27 20:32:54] [INFO ] [pool-1-thread-4] Comment added to issue #1 by ainur
+[2026-04-27 20:32:54] [DEBUG] [pool-1-thread-4] Client #4 sent: GET_HISTORY
+[2026-04-27 20:32:54] [DEBUG] [pool-1-thread-4] Client #4 sent: GET_COMMENTS
+[2026-04-27 20:32:59] [DEBUG] [pool-1-thread-4] Client #4 sent: GET_ALL_ISSUES
+[2026-04-27 20:33:04] [DEBUG] [pool-1-thread-4] Client #4 sent: SEARCH_ISSUES
+[2026-04-27 20:33:16] [DEBUG] [pool-1-thread-4] Client #4 sent: LOGOUT
+[2026-04-27 20:33:16] [INFO ] [pool-1-thread-4] User logged out: ainur
+[2026-04-27 20:33:16] [INFO ] [main] Client #5 connected from /127.0.0.1
+[2026-04-27 20:33:16] [INFO ] [pool-1-thread-5] Client #5 handler started
+[2026-04-27 20:33:21] [DEBUG] [pool-1-thread-5] Client #5 sent: LOGIN
+[2026-04-27 20:33:21] [INFO ] [pool-1-thread-5] User logged in: arman | token: af60b45f...
+[2026-04-27 20:33:21] [DEBUG] [pool-1-thread-5] Client #5 sent: GET_ALL_ISSUES
+[2026-04-27 20:35:23] [DEBUG] [pool-1-thread-5] Client #5 sent: LOGOUT
+[2026-04-27 20:35:23] [INFO ] [pool-1-thread-5] User logged out: arman
+[2026-04-27 20:35:23] [INFO ] [main] Client #6 connected from /127.0.0.1
+[2026-04-27 20:35:23] [INFO ] [pool-1-thread-6] Client #6 handler started
+[2026-04-27 20:35:29] [INFO ] [pool-1-thread-3] Client #3 disconnected
+[2026-04-27 20:35:29] [INFO ] [pool-1-thread-2] Client #2 disconnected
+[2026-04-27 20:35:29] [INFO ] [pool-1-thread-6] Client #6 disconnected
+[2026-04-27 20:35:29] [INFO ] [pool-1-thread-4] Client #4 disconnected
+[2026-04-27 20:35:29] [INFO ] [pool-1-thread-5] Client #5 disconnected
+[2026-04-27 20:35:39] [INFO ] [ShutdownHook] Server stopped.
+[2026-04-27 20:37:43] [INFO ] [main] Loaded 4 records from data/users.ser
+[2026-04-27 20:37:43] [INFO ] [main] Loaded 1 records from data/issues.ser
+[2026-04-27 20:37:43] [INFO ] [main] Loaded 2 records from data/comments.ser
+[2026-04-27 20:37:43] [INFO ] [main] Loaded 8 records from data/history.ser
+[2026-04-27 20:37:43] [INFO ] [main] IssueTracker Server initialized on port 9090
+[2026-04-27 20:37:43] [INFO ] [main] Server started. Waiting for connections...
+[2026-04-27 20:37:50] [INFO ] [main] Client #1 connected from /127.0.0.1
+[2026-04-27 20:37:50] [INFO ] [pool-1-thread-1] Client #1 handler started
+[2026-04-27 20:38:46] [INFO ] [ShutdownHook] Server stopped.
+[2026-04-27 20:39:45] [INFO ] [main] Loaded 4 records from data/users.ser
+[2026-04-27 20:39:45] [INFO ] [main] Loaded 1 records from data/issues.ser
+[2026-04-27 20:39:45] [INFO ] [main] Loaded 2 records from data/comments.ser
+[2026-04-27 20:39:45] [INFO ] [main] Loaded 8 records from data/history.ser
+[2026-04-27 20:39:45] [INFO ] [main] IssueTracker Server initialized on port 9090
+[2026-04-27 20:39:45] [INFO ] [main] Server started. Waiting for connections...
+[2026-04-27 20:39:52] [INFO ] [main] Client #1 connected from /127.0.0.1
+[2026-04-27 20:39:52] [INFO ] [pool-1-thread-1] Client #1 handler started
+[2026-04-27 20:40:24] [DEBUG] [pool-1-thread-1] Client #1 sent: LOGIN
+[2026-04-27 20:40:24] [INFO ] [pool-1-thread-1] User logged in: admin | token: 38a81c84...
+[2026-04-27 20:40:24] [DEBUG] [pool-1-thread-1] Client #1 sent: GET_ALL_ISSUES
+[2026-04-27 20:42:09] [DEBUG] [pool-1-thread-1] Client #1 sent: CREATE_ISSUE
+[2026-04-27 20:42:09] [INFO ] [pool-1-thread-1] Issue created: Issue{id=2, title='Низкое качество', status=To Do, priority=High} by admin
+[2026-04-27 20:42:09] [DEBUG] [pool-1-thread-1] Client #1 sent: GET_ALL_ISSUES
+[2026-04-27 20:42:50] [DEBUG] [pool-1-thread-1] Client #1 sent: CREATE_ISSUE
+[2026-04-27 20:42:50] [INFO ] [pool-1-thread-1] Issue created: Issue{id=3, title='Жалоба на сотрудника', status=To Do, priority=Medium} by admin
+[2026-04-27 20:42:50] [DEBUG] [pool-1-thread-1] Client #1 sent: GET_ALL_ISSUES
+[2026-04-27 20:43:36] [DEBUG] [pool-1-thread-1] Client #1 sent: LOGOUT
+[2026-04-27 20:43:36] [INFO ] [pool-1-thread-1] User logged out: admin
+[2026-04-27 20:43:36] [INFO ] [main] Client #2 connected from /127.0.0.1
+[2026-04-27 20:43:36] [INFO ] [pool-1-thread-2] Client #2 handler started
+[2026-04-27 20:43:48] [DEBUG] [pool-1-thread-2] Client #2 sent: LOGIN
+[2026-04-27 20:43:48] [INFO ] [pool-1-thread-2] User logged in: arman | token: 57598349...
+[2026-04-27 20:43:48] [DEBUG] [pool-1-thread-2] Client #2 sent: GET_ALL_ISSUES
+[2026-04-27 20:44:11] [DEBUG] [pool-1-thread-2] Client #2 sent: SEARCH_ISSUES
+[2026-04-27 20:44:29] [DEBUG] [pool-1-thread-2] Client #2 sent: SEARCH_ISSUES
+[2026-04-27 20:44:39] [DEBUG] [pool-1-thread-2] Client #2 sent: GET_ALL_ISSUES
+[2026-04-27 20:44:47] [DEBUG] [pool-1-thread-2] Client #2 sent: LOGOUT
+[2026-04-27 20:44:47] [INFO ] [pool-1-thread-2] User logged out: arman
+[2026-04-27 20:44:47] [INFO ] [main] Client #3 connected from /127.0.0.1
+[2026-04-27 20:44:47] [INFO ] [pool-1-thread-3] Client #3 handler started
+[2026-04-27 20:45:14] [DEBUG] [pool-1-thread-3] Client #3 sent: REGISTER
+[2026-04-27 20:45:14] [INFO ] [pool-1-thread-3] Registered new user: karina [DEVELOPER]
+[2026-04-27 20:45:36] [DEBUG] [pool-1-thread-3] Client #3 sent: LOGIN
+[2026-04-27 20:45:36] [INFO ] [pool-1-thread-3] User logged in: karina | token: aa1658e3...
+[2026-04-27 20:45:37] [DEBUG] [pool-1-thread-3] Client #3 sent: GET_ALL_ISSUES
+[2026-04-27 20:45:42] [DEBUG] [pool-1-thread-3] Client #3 sent: GET_USERS
+[2026-04-27 20:45:42] [DEBUG] [pool-1-thread-3] Client #3 sent: GET_COMMENTS
+[2026-04-27 20:45:42] [DEBUG] [pool-1-thread-3] Client #3 sent: GET_HISTORY
+[2026-04-27 20:46:16] [DEBUG] [pool-1-thread-3] Client #3 sent: UPDATE_ISSUE
+[2026-04-27 20:46:25] [DEBUG] [pool-1-thread-3] Client #3 sent: GET_ALL_ISSUES
+[2026-04-27 20:46:44] [INFO ] [pool-1-thread-2] Client #2 disconnected
+[2026-04-27 20:47:08] [DEBUG] [pool-1-thread-3] Client #3 sent: CREATE_ISSUE
+[2026-04-27 20:47:08] [INFO ] [pool-1-thread-3] Issue created: Issue{id=4, title='Отсутствие ложки в упаковке', status=To Do, priority=High} by karina
+[2026-04-27 20:47:08] [DEBUG] [pool-1-thread-3] Client #3 sent: GET_ALL_ISSUES
+[2026-04-27 20:47:13] [DEBUG] [pool-1-thread-3] Client #3 sent: GET_USERS
+[2026-04-27 20:47:13] [DEBUG] [pool-1-thread-3] Client #3 sent: GET_COMMENTS
+[2026-04-27 20:47:13] [DEBUG] [pool-1-thread-3] Client #3 sent: GET_HISTORY
+[2026-04-27 20:47:34] [DEBUG] [pool-1-thread-3] Client #3 sent: UPDATE_ISSUE
+[2026-04-27 20:47:34] [INFO ] [pool-1-thread-3] Issue updated: #4 by karina
+[2026-04-27 20:47:34] [DEBUG] [pool-1-thread-3] Client #3 sent: ASSIGN_ISSUE
+[2026-04-27 20:47:34] [INFO ] [pool-1-thread-3] Issue #4 assigned to ainur by karina
+[2026-04-27 20:47:39] [DEBUG] [pool-1-thread-3] Client #3 sent: GET_ALL_ISSUES
