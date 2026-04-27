@@ -1,7 +1,7 @@
 package server.model;
 
-import common.enums.Role;
 import common.dto.UserDTO;
+import common.enums.Role;
 
 /**
  * Abstract User — base for Admin, Developer, Tester.
@@ -35,6 +35,8 @@ public abstract class User extends BaseEntity {
     public abstract boolean canDeleteIssue();
     public abstract boolean canManageUsers();
     public abstract boolean canChangeStatus();
+    public abstract boolean canAssignIssue();
+    public abstract boolean canSeeAllIssues();
 
     public UserDTO toDTO() {
         return new UserDTO(id, username, email, role, fullName);

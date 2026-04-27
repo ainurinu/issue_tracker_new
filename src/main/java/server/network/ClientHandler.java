@@ -2,17 +2,13 @@ package server.network;
 
 import common.dto.*;
 import common.enums.*;
-import server.model.*;
-import server.service.AuthService;
-import server.service.CommentService;
-import server.service.IssueService;
-import server.service.ServiceException;
-import server.util.AppLogger;
-
 import java.io.*;
 import java.net.Socket;
 import java.util.List;
 import java.util.stream.Collectors;
+import server.model.*;
+import server.service.ServiceException;
+import server.util.AppLogger;
 
 /**
  * Handles all communication with a single connected client.
@@ -67,6 +63,7 @@ public class ClientHandler implements Runnable {
                 case REGISTER:      return handleRegister(cmd);
                 case LOGOUT:        return handleLogout(cmd);
                 case CREATE_ISSUE:  return handleCreateIssue(cmd);
+                case REGISTER_WITH_ROLE: return handleRegisterWithRole(cmd);
                 case UPDATE_ISSUE:  return handleUpdateIssue(cmd);
                 case DELETE_ISSUE:  return handleDeleteIssue(cmd);
                 case GET_ISSUE:     return handleGetIssue(cmd);
@@ -105,9 +102,22 @@ public class ClientHandler implements Runnable {
         String password = cmd.getStringParam("password");
         String email    = cmd.getStringParam("email");
         String fullName = cmd.getStringParam("fullName");
-        Role role = Role.valueOf(cmd.getStringParam("role"));
-        services.getAuthService().register(username, password, email, fullName, role);
+        // Public registration always creates USER — role param is ignored
+        services.getAuthService().register(username, password, email, fullName, Role.USER);
         return NetworkCommand.success("Registration successful. You can now log in.");
+    }
+
+    private NetworkCommand handleRegisterWithRole(NetworkCommand cmd) throws ServiceException {
+        User actor = auth(cmd);
+        if (!actor.canManageUsers()) throw new ServiceException("Only Admins can create privileged accounts");
+        String username = cmd.getStringParam("username");
+        String password = cmd.getStringParam("password");
+        String email    = cmd.getStringParam("email");
+        String fullName = cmd.getStringParam("fullName");
+        Role role = Role.valueOf(cmd.getStringParam("role"));
+        ((server.service.impl.AuthServiceImpl) services.getAuthService())
+                .registerWithRole(username, password, email, fullName, role, actor);
+        return NetworkCommand.success("Account created with role " + role);
     }
 
     private NetworkCommand handleLogout(NetworkCommand cmd) {
@@ -160,8 +170,9 @@ public class ClientHandler implements Runnable {
     }
 
     private NetworkCommand handleGetAllIssues(NetworkCommand cmd) throws ServiceException {
-        auth(cmd);
-        List<IssueDTO> issues = services.getIssueService().getAllIssues().stream()
+        User actor = auth(cmd);
+        List<IssueDTO> issues = ((server.service.impl.IssueServiceImpl) services.getIssueService())
+                .getIssuesForUser(actor).stream()
                 .map(Issue::toDTO).collect(Collectors.toList());
         NetworkCommand resp = NetworkCommand.success("OK");
         resp.param("issues", issues);

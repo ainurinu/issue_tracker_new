@@ -95,8 +95,17 @@ public class IssueServiceImpl implements IssueService {
         return issueRepository.findAll();
     }
 
+    /** Returns issues filtered by user role — USER sees only their own reported issues */
+    public List<Issue> getIssuesForUser(User actor) {
+        if (actor.canSeeAllIssues()) {
+            return issueRepository.findAll();
+        }
+        return issueRepository.findByReporter(actor.getUsername());
+    }
+
     @Override
     public void assignIssue(int issueId, String assigneeUsername, User actor) throws ServiceException {
+        if (!actor.canAssignIssue()) throw new ServiceException("You don't have permission to assign issues");
         Issue issue = getIssue(issueId);
 
         String oldAssignee = issue.getAssignee() != null ? issue.getAssignee().getUsername() : "unassigned";

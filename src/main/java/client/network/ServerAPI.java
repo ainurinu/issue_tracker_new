@@ -2,7 +2,6 @@ package client.network;
 
 import common.dto.*;
 import common.enums.*;
-
 import java.io.IOException;
 import java.util.List;
 
@@ -40,8 +39,20 @@ public class ServerAPI {
         return currentUser;
     }
 
-    public void register(String username, String password, String email, String fullName, Role role) throws Exception {
+    /** Public registration — always creates USER role */
+    public void register(String username, String password, String email, String fullName) throws Exception {
         NetworkCommand cmd = new NetworkCommand(CommandType.REGISTER)
+                .param("username", username)
+                .param("password", password)
+                .param("email", email)
+                .param("fullName", fullName);
+        checkResponse(connection.send(cmd));
+    }
+
+    /** Admin-only: create account with specific role */
+    public void registerWithRole(String username, String password, String email,
+                                  String fullName, Role role) throws Exception {
+        NetworkCommand cmd = auth(new NetworkCommand(CommandType.REGISTER_WITH_ROLE))
                 .param("username", username)
                 .param("password", password)
                 .param("email", email)

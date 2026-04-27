@@ -19,4 +19,6 @@ public class Admin extends User {
     @Override public boolean canDeleteIssue()  { return true; }
     @Override public boolean canManageUsers()  { return true; }
     @Override public boolean canChangeStatus() { return true; }
+    @Override public boolean canAssignIssue()  { return true; }
+    @Override public boolean canSeeAllIssues() { return true; }
 }

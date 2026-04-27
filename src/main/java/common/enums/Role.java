@@ -1,5 +1,5 @@
 package common.enums;
 
 public enum Role {
-    ADMIN, DEVELOPER, TESTER
+    ADMIN, MANAGER, USER
 }
