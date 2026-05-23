@@ -716,3 +716,33 @@
 [2026-04-28 02:02:25] [INFO ] [pool-1-thread-2] User ewr deleted by admin
 [2026-04-28 02:02:25] [DEBUG] [pool-1-thread-2] Client #2 sent: GET_USERS
 [2026-04-28 02:04:38] [INFO ] [ShutdownHook] Server stopped.
+[2026-05-24 01:43:05] [INFO ] [main] Loaded 3 records from data/users.ser
+[2026-05-24 01:43:05] [INFO ] [main] Loaded 4 records from data/issues.ser
+[2026-05-24 01:43:05] [INFO ] [main] Loaded 2 records from data/comments.ser
+[2026-05-24 01:43:05] [INFO ] [main] Loaded 15 records from data/history.ser
+[2026-05-24 01:43:05] [ERROR] [main] Failed to start server: Address already in use: bind
+[2026-05-24 01:44:08] [INFO ] [main] Loaded 3 records from data/users.ser
+[2026-05-24 01:44:08] [INFO ] [main] Loaded 4 records from data/issues.ser
+[2026-05-24 01:44:08] [INFO ] [main] Loaded 2 records from data/comments.ser
+[2026-05-24 01:44:08] [INFO ] [main] Loaded 15 records from data/history.ser
+[2026-05-24 01:44:28] [INFO ] [main] Loaded 3 records from data/users.ser
+[2026-05-24 01:44:28] [INFO ] [main] Loaded 4 records from data/issues.ser
+[2026-05-24 01:44:28] [INFO ] [main] Loaded 2 records from data/comments.ser
+[2026-05-24 01:44:28] [INFO ] [main] Loaded 15 records from data/history.ser
+[2026-05-24 01:44:28] [INFO ] [main] IssueTracker Server initialized on port 9090
+[2026-05-24 01:44:28] [INFO ] [main] Server started. Waiting for connections...
+[2026-05-24 01:44:56] [INFO ] [main] Client #1 connected from /127.0.0.1
+[2026-05-24 01:44:56] [INFO ] [pool-1-thread-1] Client #1 handler started
+[2026-05-24 01:45:02] [DEBUG] [pool-1-thread-1] Client #1 sent: LOGIN
+[2026-05-24 01:45:02] [INFO ] [pool-1-thread-1] User logged in: admin [ADMIN]
+[2026-05-24 01:45:03] [DEBUG] [pool-1-thread-1] Client #1 sent: GET_ALL_ISSUES
+[2026-05-24 01:45:08] [DEBUG] [pool-1-thread-1] Client #1 sent: LOGOUT
+[2026-05-24 01:45:08] [INFO ] [pool-1-thread-1] User logged out: admin
+[2026-05-24 01:45:08] [DEBUG] [pool-1-thread-1] Client #1 sent: LOGOUT
+[2026-05-24 01:45:08] [ERROR] [pool-1-thread-1] Dispatch error: Cannot invoke "Object.hashCode()" because "key" is null
+[2026-05-24 01:45:08] [INFO ] [pool-1-thread-1] Client #1 disconnected
+[2026-05-24 02:23:36] [INFO ] [main] Loaded 3 records from data/users.ser
+[2026-05-24 02:23:36] [INFO ] [main] Loaded 4 records from data/issues.ser
+[2026-05-24 02:23:36] [INFO ] [main] Loaded 2 records from data/comments.ser
+[2026-05-24 02:23:36] [INFO ] [main] Loaded 15 records from data/history.ser
+[2026-05-24 02:23:36] [ERROR] [main] Failed to start server: Address already in use: bind

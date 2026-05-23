@@ -1,5 +1,6 @@
 package server.network;
 
+import server.db.DatabaseManager;
 import server.repository.*;
 import server.repository.impl.*;
 import server.service.*;
@@ -15,13 +16,11 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * Multi-threaded TCP server.
- * Each client connection is handled in a separate thread via thread pool.
- * Demonstrates: multithreading, ExecutorService, thread-safe services.
+ * Now uses JDBC + MySQL repositories instead of file serialization.
  */
 public class IssueTrackerServer {
 
     public static final int PORT = 9090;
-    private static final String DATA_DIR = "data";
     private static final int THREAD_POOL_SIZE = 20;
 
     private final ServerSocket serverSocket;
@@ -31,29 +30,27 @@ public class IssueTrackerServer {
     private final AtomicInteger clientCount = new AtomicInteger(0);
 
     public IssueTrackerServer() throws IOException {
-        // Wire up the full dependency graph
-        UserRepository userRepo = new FileUserRepository(DATA_DIR);
-        IssueRepository issueRepo = new FileIssueRepository(DATA_DIR);
-        CommentRepository commentRepo = new FileCommentRepository(DATA_DIR);
-        HistoryRepository historyRepo = new FileHistoryRepository(DATA_DIR);
+        // Wire up JDBC repositories
+        JdbcUserRepository    userRepo    = new JdbcUserRepository();
+        JdbcIssueRepository   issueRepo   = new JdbcIssueRepository(userRepo);
+        JdbcCommentRepository commentRepo = new JdbcCommentRepository(userRepo);
+        JdbcHistoryRepository historyRepo = new JdbcHistoryRepository(userRepo);
 
-        AuthService authService = new AuthServiceImpl(userRepo);
-        IssueService issueService = new IssueServiceImpl(issueRepo, userRepo, historyRepo);
+        AuthService    authService    = new AuthServiceImpl(userRepo);
+        IssueService   issueService   = new IssueServiceImpl(issueRepo, userRepo, historyRepo);
         CommentService commentService = new CommentServiceImpl(commentRepo, issueRepo);
 
         this.serviceRegistry = new ServiceRegistry(authService, issueService,
                 commentService, historyRepo, userRepo);
 
         this.serverSocket = new ServerSocket(PORT);
-        this.threadPool = Executors.newFixedThreadPool(THREAD_POOL_SIZE);
+        this.threadPool   = Executors.newFixedThreadPool(THREAD_POOL_SIZE);
         AppLogger.info("IssueTracker Server initialized on port " + PORT);
     }
 
     public void start() {
         running = true;
         AppLogger.info("Server started. Waiting for connections...");
-
-        // Shutdown hook for graceful stop
         Runtime.getRuntime().addShutdownHook(new Thread(this::stop, "ShutdownHook"));
 
         while (running) {
@@ -61,9 +58,7 @@ public class IssueTrackerServer {
                 Socket clientSocket = serverSocket.accept();
                 int id = clientCount.incrementAndGet();
                 AppLogger.info("Client #" + id + " connected from " + clientSocket.getInetAddress());
-
-                ClientHandler handler = new ClientHandler(clientSocket, serviceRegistry, id);
-                threadPool.submit(handler);
+                threadPool.submit(new ClientHandler(clientSocket, serviceRegistry, id));
             } catch (IOException e) {
                 if (running) AppLogger.error("Accept error: " + e.getMessage());
             }
@@ -76,6 +71,7 @@ public class IssueTrackerServer {
         try {
             if (!serverSocket.isClosed()) serverSocket.close();
         } catch (IOException ignored) {}
+        DatabaseManager.getInstance().close();
         AppLogger.info("Server stopped.");
         AppLogger.shutdown();
     }
